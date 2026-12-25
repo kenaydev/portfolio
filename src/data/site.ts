@@ -90,8 +90,8 @@ export type Certification = {
 };
 
 export const certifications: Certification[] = [
-  { issuer: 'Hack a Boss', title: 'Full Stack Development' },
-  { issuer: '2025', title: 'Modern JS Frameworks · Angular, Vue' },
-  { issuer: '2025', title: 'Backend · PHP & Laravel' },
-  { issuer: '2024', title: 'Version Control · Git & GitHub' },
+  { issuer: 'Hack a Boss', title: 'Full Stack Development', pdf: '/certs/full-stack.pdf' },
+  { issuer: '2025', title: 'Modern JS Frameworks · Angular, Vue', pdf: '/certs/frameworks.pdf' },
+  { issuer: '2025', title: 'Backend · PHP & Laravel', pdf: '/certs/php-laravel.pdf' },
+  { issuer: '2024', title: 'Version Control · Git & GitHub', pdf: '/certs/git-github.pdf' },
 ];

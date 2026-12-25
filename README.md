@@ -25,7 +25,7 @@ Pending before going live:
 - [x] Project source code URLs (`code`) and screenshots (`image`).
 - [x] Demo URLs (`demo`) for FreedayQuiz and FilmGeek.
 - [ ] Demo URL for Wanderlust, if it gets deployed.
-- [ ] Certification PDFs (`pdf`, e.g. `public/certs/full-stack.pdf`).
+- [x] Certification PDFs (`pdf`) in `public/certs/`, exported as images so no ID number stays in the text layer.
 
 Anything left empty is hidden, so the site never shows a dead link.
 
