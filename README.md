@@ -20,10 +20,15 @@ Every text and link lives in **`src/data/site.ts`**: name, email, LinkedIn/GitHu
 
 Pending before going live:
 
-- [ ] Real LinkedIn and GitHub URLs in `links`.
-- [ ] CV: add `public/cv.pdf` (the hero "Download CV" button points to it).
-- [ ] Project demo/code URLs (`demo`, `code`) and screenshots (`image`, e.g. `public/projects/freedayquiz.webp`).
+- [x] GitHub URL in `links`.
+- [ ] LinkedIn URL in `links`.
+- [x] CV in `public/cv.pdf` (the hero "Download CV" button points to it).
+- [x] Project source code URLs (`code`) and screenshots (`image`).
+- [x] Demo URLs (`demo`) for FreedayQuiz and FilmGeek.
+- [ ] Demo URL for Wanderlust, if it gets deployed.
 - [ ] Certification PDFs (`pdf`, e.g. `public/certs/full-stack.pdf`).
+
+Anything left empty is hidden, so the site never shows a dead link.
 
 ## Structure
 

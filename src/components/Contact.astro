@@ -22,7 +22,7 @@ import { links, person } from '../data/site';
         <div class="item item--static">
           <span class="label">Follow me</span>
           <span class="socials">
-            <a href={links.linkedin} class="pill social" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            {links.linkedin && <a href={links.linkedin} class="pill social" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>}
             <a href={links.github} class="pill social" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
           </span>
         </div>
