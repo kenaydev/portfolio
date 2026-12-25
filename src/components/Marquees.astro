@@ -1,0 +1,88 @@
+---
+import { stack, taglines } from '../data/site';
+
+// The text is rendered twice and the track moves by -50%, so the loop is seamless.
+// The second copy is hidden from screen readers.
+const stackLine = stack.map((item) => `${item} ›`).join(' ');
+const taglineLine = taglines.map((item) => `${item} ‹`).join(' ');
+---
+
+<div id="stack" class="band band--brand">
+  <div class="track track--left display">
+    <span>{stackLine}</span>
+    <span aria-hidden="true">{stackLine}</span>
+  </div>
+</div>
+<div class="band band--dark" aria-hidden="true">
+  <div class="track track--right display">
+    <span>{taglineLine}</span>
+    <span>{taglineLine}</span>
+  </div>
+</div>
+
+<style>
+  .band {
+    overflow: hidden;
+    margin: 0 -20px;
+  }
+  .band--brand {
+    margin-top: 40px;
+    padding: 22px 0;
+    background: var(--brand-gradient);
+    color: var(--bg);
+    transform: rotate(-2deg);
+  }
+  .band--dark {
+    margin-top: 12px;
+    padding: 16px 0;
+    background: var(--surface);
+    color: var(--muted);
+    transform: rotate(1.5deg);
+  }
+  .track {
+    display: flex;
+    width: max-content;
+    white-space: nowrap;
+  }
+  .track span {
+    padding-right: 40px;
+  }
+  .band--brand .track {
+    font-weight: 800;
+    font-size: 44px;
+  }
+  .band--dark .track {
+    font-size: 24px;
+  }
+  .track--left {
+    animation: marquee-left 24s linear infinite;
+  }
+  .track--right {
+    animation: marquee-right 30s linear infinite;
+  }
+  /* Pause on hover so the text can be read. */
+  .band:hover .track {
+    animation-play-state: paused;
+  }
+  @keyframes marquee-left {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes marquee-right {
+    from {
+      transform: translateX(-50%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+  @media (max-width: 900px) {
+    .band--brand .track {
+      font-size: 28px;
+    }
+    .band--dark .track {
+      font-size: 18px;
+    }
+  }
+</style>

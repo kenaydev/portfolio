@@ -1,0 +1,31 @@
+---
+// Kydev logo: two chevrons with the brand gradient.
+// `part` renders the whole mark or only one chevron (used by the hero reveal).
+interface Props {
+  part?: 'full' | 'left' | 'right';
+  width: number;
+  height: number;
+  class?: string;
+}
+
+const { part = 'full', width, height, class: className } = Astro.props;
+
+const LEFT = '14,20 297,20 521,553 293,978 10,977 238,552';
+const RIGHT = '703,342 975,343 747,768 971,1300 698,1299 463,767';
+
+const viewBoxes = { full: '0 0 986 1319', left: '0 0 530 1000', right: '460 330 520 980' };
+const gradientId = `ky-grad-${part}-${Math.random().toString(36).slice(2, 8)}`;
+const showLeft = part !== 'right';
+const showRight = part !== 'left';
+---
+
+<svg class={className} width={width} height={height} viewBox={viewBoxes[part]} aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id={gradientId} x1="0" y1="0" x2=".15" y2="1">
+      <stop offset="0" stop-color="var(--brand-from)"></stop>
+      <stop offset="1" stop-color="var(--brand-to)"></stop>
+    </linearGradient>
+  </defs>
+  {showLeft && <polygon fill={`url(#${gradientId})`} points={LEFT}></polygon>}
+  {showRight && <polygon fill={`url(#${gradientId})`} points={RIGHT}></polygon>}
+</svg>

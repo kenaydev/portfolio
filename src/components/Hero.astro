@@ -1,0 +1,348 @@
+---
+import Logo from './Logo.astro';
+import { links, person } from '../data/site';
+---
+
+<section id="top" class="hero container" data-hero>
+  <div class="head">
+    <p class="hello">Hello world — I'm {person.name}, {person.role.toLowerCase()}.</p>
+    <h1 class="display title">
+      <span class="line"><span class="rise">Code that</span></span>
+      <span class="line"><span class="rise grad-text" style="animation-delay: 0.1s">moves</span></span>
+      <span class="line"><span class="rise" style="animation-delay: 0.2s">people.</span></span>
+    </h1>
+    <div class="ctas">
+      <a href="#work" class="btn btn--brand">See my work</a>
+      <a href="#contact" class="pill cta-pill">Get in touch</a>
+    </div>
+  </div>
+
+  <p class="hint">Psst… the logo opens.<br />Click it <span class="nudge">↓</span></p>
+
+  <!-- Invisible hit area over the closed logo. The halves below are decorative. -->
+  <button class="trigger" type="button" aria-expanded="false" aria-controls="hero-reveal" aria-label="Open links" data-hero-trigger
+  ></button>
+  <div class="half half--left" aria-hidden="true">
+    <div class="hover"><div class="breathe breathe--left"><Logo part="left" width={145} height={273} /></div></div>
+  </div>
+  <div class="half half--right" aria-hidden="true">
+    <div class="hover"><div class="breathe breathe--right"><Logo part="right" width={142} height={268} /></div></div>
+  </div>
+
+  <div class="reveal" id="hero-reveal" inert data-hero-reveal>
+    <p class="reveal-item kicker" style="--d: 0.45s">{person.role} · {person.location.replace(', Spain', '')}</p>
+    <p class="reveal-item name display" style="--d: 0.55s">{person.firstName}<br /><span class="grad-text">{person.lastName}</span></p>
+    <div class="reveal-links">
+      <a href={links.cv} class="reveal-item btn btn--light" style="--d: 1.1s" download>Download CV ↓</a>
+      <a href={links.linkedin} class="reveal-item btn btn--dark" style="--d: 1.17s" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+      <a href={links.github} class="reveal-item btn btn--dark" style="--d: 1.24s" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </div>
+    <button class="reveal-item close underline" type="button" style="--d: 1.35s" data-hero-close>Close ✕</button>
+  </div>
+</section>
+
+<script>
+  // Opens/closes the logo reveal. Closes on "Close", on any click outside the
+  // revealed links, and with Escape. `inert` keeps hidden links out of the tab order.
+  const hero = document.querySelector<HTMLElement>('[data-hero]');
+  const trigger = hero?.querySelector<HTMLButtonElement>('[data-hero-trigger]');
+  const reveal = hero?.querySelector<HTMLElement>('[data-hero-reveal]');
+
+  const setOpen = (open: boolean) => {
+    if (!hero || !trigger || !reveal) return;
+    hero.classList.toggle('is-open', open);
+    trigger.setAttribute('aria-expanded', String(open));
+    reveal.inert = !open;
+    if (!open) trigger.focus({ preventScroll: true });
+  };
+  const isOpen = () => hero?.classList.contains('is-open') ?? false;
+
+  trigger?.addEventListener('click', (event) => {
+    event.stopPropagation();
+    setOpen(true);
+  });
+  hero?.querySelector('[data-hero-close]')?.addEventListener('click', () => setOpen(false));
+
+  document.addEventListener('click', (event) => {
+    if (!isOpen()) return;
+    const target = event.target as HTMLElement;
+    if (target.closest('.reveal-links, .kicker, .name')) return;
+    setOpen(false);
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && isOpen()) setOpen(false);
+  });
+</script>
+
+<style>
+  .hero {
+    position: relative;
+    height: 680px;
+  }
+
+  /* Headline */
+  .head {
+    position: absolute;
+    left: 40px;
+    top: 32px;
+    width: 62%;
+    transition: opacity 0.5s ease, transform 0.8s cubic-bezier(0.7, 0, 0.2, 1), filter 0.6s;
+  }
+  .hello {
+    margin: 0 0 24px;
+    font-size: 18px;
+    color: var(--muted);
+  }
+  .title {
+    margin: 0;
+    font-weight: 800;
+    font-size: clamp(48px, 6.4vw, 96px);
+    line-height: 0.92;
+    letter-spacing: -0.04em;
+  }
+  .line {
+    display: block;
+    overflow: hidden;
+  }
+  .rise {
+    display: inline-block;
+    animation: rise 0.8s var(--ease-out) both;
+  }
+  .ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 40px;
+  }
+  .cta-pill {
+    padding: 15px 26px;
+  }
+
+  /* Hint above the logo */
+  .hint {
+    position: absolute;
+    right: 30px;
+    top: 120px;
+    width: 290px;
+    margin: 0;
+    text-align: center;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--muted);
+    transition: opacity 0.5s ease, transform 0.8s cubic-bezier(0.7, 0, 0.2, 1), color 0.3s;
+  }
+  .nudge {
+    display: inline-block;
+    color: var(--brand-to);
+    animation: nudge 1.6s ease-in-out infinite;
+  }
+
+  /* Closed logo: the two halves sit together and "breathe" */
+  .trigger {
+    position: absolute;
+    right: 30px;
+    top: 210px;
+    width: 290px;
+    height: 380px;
+    z-index: 3;
+    padding: 0;
+    background: none;
+    border: 0;
+    border-radius: 24px;
+    cursor: pointer;
+  }
+  .half {
+    position: absolute;
+    z-index: 2;
+    pointer-events: none;
+    transition: right 1s var(--ease-in-out), top 1s var(--ease-in-out), transform 1s var(--ease-in-out);
+  }
+  .half--left {
+    right: 163px;
+    top: 220px;
+  }
+  .half--right {
+    right: 40px;
+    top: 310px;
+  }
+  .half svg {
+    display: block;
+  }
+  .hover {
+    transition: transform 0.45s var(--ease-out);
+  }
+  /* Both halves scale around the logo's centre, so it grows as one piece. */
+  .half--left .hover {
+    transform-origin: 134px 190px;
+  }
+  .half--right .hover {
+    transform-origin: 8px 100px;
+  }
+  .breathe--left {
+    animation: breathe-left 3.2s ease-in-out infinite;
+  }
+  .breathe--right {
+    animation: breathe-right 3.2s ease-in-out infinite;
+  }
+  .trigger:hover ~ .half .hover {
+    transform: scale(1.1);
+  }
+  .trigger:hover ~ .half .breathe {
+    animation-play-state: paused;
+  }
+  .trigger:hover ~ .hint {
+    color: var(--text);
+  }
+
+  /* Revealed content */
+  .reveal {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    padding: 0 240px;
+    text-align: center;
+    pointer-events: none;
+  }
+  .reveal-item {
+    opacity: 0;
+    transform: translateY(28px) scale(0.96);
+    transition: opacity 0.45s ease, transform 0.6s var(--ease-out);
+    transition-delay: 0s;
+  }
+  .kicker {
+    margin: 0;
+    font-size: 15px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+  }
+  .name {
+    margin: 0;
+    font-weight: 900;
+    font-size: clamp(48px, 6.4vw, 96px);
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+  }
+  .reveal-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+  .close {
+    padding: 8px 2px;
+    background: none;
+    border: 0;
+    color: var(--muted);
+    font-size: 14px;
+    cursor: pointer;
+  }
+
+  /* Open state */
+  .is-open .head {
+    opacity: 0;
+    transform: translateX(-80px);
+    filter: blur(8px);
+    pointer-events: none;
+  }
+  .is-open .hint {
+    opacity: 0;
+    transform: translateY(-12px);
+    pointer-events: none;
+  }
+  .is-open .trigger {
+    visibility: hidden;
+  }
+  .is-open .half--left {
+    right: calc(100% - 175px);
+    top: 194px;
+    transform: scale(1.7);
+  }
+  .is-open .half--right {
+    right: 30px;
+    top: 196px;
+    transform: scale(1.7);
+  }
+  /* Delays only apply when opening: the links wait for the halves to finish. */
+  .is-open .reveal-item {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+    transition-delay: var(--d, 0s);
+  }
+
+  @keyframes rise {
+    from {
+      transform: translateY(110%);
+    }
+  }
+  @keyframes nudge {
+    50% {
+      transform: translateY(6px);
+    }
+  }
+  @keyframes breathe-left {
+    50% {
+      transform: translateX(-7px);
+    }
+  }
+  @keyframes breathe-right {
+    50% {
+      transform: translateX(7px);
+    }
+  }
+
+  /* Phones and small tablets: headline on top, logo centred below. */
+  @media (max-width: 900px) {
+    .hero {
+      height: 860px;
+    }
+    .head {
+      left: 20px;
+      right: 20px;
+      width: auto;
+    }
+    .hint {
+      right: calc(50% - 145px);
+      top: 410px;
+    }
+    .trigger {
+      right: calc(50% - 145px);
+      top: 460px;
+    }
+    .half--left {
+      right: calc(50% - 134px + 123px);
+      top: 470px;
+    }
+    .half--right {
+      right: calc(50% - 134px);
+      top: 560px;
+    }
+    .reveal {
+      padding: 0 48px;
+      gap: 22px;
+    }
+    .name {
+      font-size: 40px;
+    }
+    .kicker {
+      font-size: 12px;
+    }
+    /* Halves peek in from the edges so they never cover the name. */
+    .is-open .half--left {
+      right: calc(100% - 75px);
+      top: 290px;
+      transform: scale(0.8);
+    }
+    .is-open .half--right {
+      right: -88px;
+      top: 292px;
+      transform: scale(0.8);
+    }
+  }
+</style>

@@ -1,0 +1,270 @@
+---
+import { links, projects } from '../data/site';
+---
+
+<section id="work" class="container work">
+  <div class="heading">
+    <h2 class="section-title">Work<span class="grad-text">.</span></h2>
+    <a href={links.github} class="underline muted" target="_blank" rel="noopener noreferrer">All projects on GitHub ↗</a>
+  </div>
+
+  {
+    projects.map((project, index) => {
+      const number = String(index + 1).padStart(2, '0');
+      const open = index === 0;
+      return (
+        <article class:list={['card', 'project', { 'project--featured': project.featured }]} data-project data-open={String(open)}>
+          <button class="toggle" type="button" aria-expanded={open ? "true" : "false"} aria-controls={`project-${project.id}`} data-project-toggle>
+            <span class="title-block">
+              <span class="number">{number}{project.featured && ' / FEATURED'}</span>
+              <span class="name">{project.name}</span>
+            </span>
+            <span class="meta">
+              <span class="summary">{project.summary}</span>
+              <span class="plus" aria-hidden="true">+</span>
+            </span>
+          </button>
+          <div class="panel" id={`project-${project.id}`}>
+            <div class="panel-inner">
+              <div class="details">
+                <div class="info">
+                  <p class="description">{project.description}</p>
+                  <ul class="chips">{project.tech.map((tech) => <li>{tech}</li>)}</ul>
+                  <div class="actions">
+                    {project.demo && <a href={project.demo} class="btn action" target="_blank" rel="noopener noreferrer">Live demo ↗</a>}
+                    {project.code && <a href={project.code} class="btn action" target="_blank" rel="noopener noreferrer">Source code ↗</a>}
+                  </div>
+                </div>
+                {project.image ? (
+                  <img class="media" src={project.image} alt={`${project.name} screenshot`} loading="lazy" decoding="async" />
+                ) : (
+                  <div class="media placeholder">[ screenshot ]</div>
+                )}
+              </div>
+            </div>
+          </div>
+        </article>
+      );
+    })
+  }
+</section>
+
+<script>
+  // Accordion: only one project open at a time; clicking the open one closes it.
+  const items = Array.from(document.querySelectorAll<HTMLElement>('[data-project]'));
+
+  const setOpen = (item: HTMLElement, open: boolean) => {
+    item.dataset.open = String(open);
+    item.querySelector('[data-project-toggle]')?.setAttribute('aria-expanded', String(open));
+  };
+
+  items.forEach((item) => {
+    item.querySelector('[data-project-toggle]')?.addEventListener('click', () => {
+      const willOpen = item.dataset.open !== 'true';
+      items.forEach((other) => setOpen(other, false));
+      setOpen(item, willOpen);
+    });
+  });
+</script>
+
+<style>
+  .work {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding-top: 120px;
+  }
+  .heading {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  .muted {
+    color: var(--muted);
+  }
+
+  .project {
+    overflow: hidden;
+  }
+  .project--featured {
+    background: linear-gradient(135deg, var(--brand-from), var(--brand-to));
+    border-color: var(--brand-to);
+    color: var(--bg);
+  }
+  .toggle {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    padding: 32px 40px;
+    background: none;
+    border: 0;
+    text-align: left;
+    cursor: pointer;
+  }
+  .title-block {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .number {
+    font-family: var(--font-display);
+    font-size: 13px;
+    color: var(--brand-to);
+  }
+  .project--featured .number {
+    color: var(--bg);
+  }
+  .name {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 38px;
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+  .project--featured .name {
+    font-size: 52px;
+  }
+  .meta {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+  .summary {
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .project--featured .summary {
+    color: var(--bg);
+    font-weight: 600;
+  }
+  .plus {
+    flex: none;
+    width: 52px;
+    height: 52px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--surface-2);
+    color: var(--brand-to);
+    font-size: 28px;
+    transition: transform 0.5s var(--ease-out);
+  }
+  .project--featured .plus {
+    background: var(--bg);
+  }
+  .toggle:hover .plus {
+    transform: scale(1.15);
+  }
+  [data-open='true'] .plus {
+    transform: rotate(45deg);
+  }
+  [data-open='true'] .toggle:hover .plus {
+    transform: rotate(45deg) scale(1.15);
+  }
+
+  /* Smooth height animation without measuring: grid rows go from 0fr to 1fr. */
+  .panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.6s var(--ease-out);
+  }
+  [data-open='true'] .panel {
+    grid-template-rows: 1fr;
+  }
+  .panel-inner {
+    overflow: hidden;
+  }
+  .details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px;
+    padding: 0 40px 40px;
+  }
+  .info {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .description {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.55;
+    color: var(--soft);
+  }
+  .project--featured .description {
+    color: var(--bg);
+    font-size: 18px;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .chips li {
+    padding: 6px 12px;
+    border: 1.5px solid var(--surface-2);
+    border-radius: 999px;
+  }
+  .project--featured .chips li {
+    border-color: var(--bg);
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .action {
+    padding: 13px 22px;
+    background-color: var(--surface-2);
+    color: var(--text);
+  }
+  .project--featured .action {
+    background-color: var(--bg);
+  }
+  .media {
+    width: 100%;
+    min-height: 220px;
+    border-radius: 20px;
+    object-fit: cover;
+  }
+  .placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #1a2226;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .project--featured .placeholder {
+    background: var(--bg);
+    min-height: 260px;
+  }
+
+  @media (max-width: 900px) {
+    .toggle {
+      padding: 24px;
+    }
+    .summary {
+      display: none;
+    }
+    .name,
+    .project--featured .name {
+      font-size: 30px;
+    }
+    .details {
+      grid-template-columns: 1fr;
+      padding: 0 24px 24px;
+    }
+  }
+</style>

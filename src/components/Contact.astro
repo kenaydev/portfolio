@@ -1,0 +1,227 @@
+---
+import { links, person } from '../data/site';
+---
+
+<section id="contact" class="container contact">
+  <p class="index">03.</p>
+  <h2 class="section-title">Get in touch<span class="grad-text">.</span></h2>
+
+  <div class="layout">
+    <div class="aside">
+      <p class="lead">Let's build something <span class="grad-text">amazing</span> together</p>
+      <p class="text">Open to new opportunities, collaborations or simply a hello. Drop me a line and I'll get back to you.</p>
+      <div class="items">
+        <a href={`mailto:${person.email}`} class="card item">
+          <span class="label">Email</span>
+          <span class="value">{person.email}</span>
+        </a>
+        <div class="item item--static">
+          <span class="label">Location</span>
+          <span class="value">{person.location}</span>
+        </div>
+        <div class="item item--static">
+          <span class="label">Follow me</span>
+          <span class="socials">
+            <a href={links.linkedin} class="pill social" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            <a href={links.github} class="pill social" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!--
+      Static site: there is no server to receive the form. On submit, the script
+      opens the visitor's email app with everything pre-filled, so nothing is
+      stored or sent to a third party. To use a form service instead, set its
+      endpoint in `action`, add method="post" and remove the script below.
+    -->
+    <form class="form" action={`mailto:${person.email}`} data-contact-form>
+      <div>
+        <p class="form-title">Send me a message</p>
+        <p class="form-sub">Let's discuss your next project</p>
+      </div>
+      <div class="row">
+        <label>Name<input class="input" type="text" name="name" autocomplete="name" placeholder="Your name" required /></label>
+        <label>Email<input class="input" type="email" name="email" autocomplete="email" placeholder="you@example.com" required /></label>
+      </div>
+      <label>Subject<input class="input" type="text" name="subject" placeholder="What is it about?" required /></label>
+      <label>Message<textarea class="input" name="message" rows="5" placeholder="Tell me a bit about it" required></textarea></label>
+      <button type="submit" class="btn btn--brand submit">Send message ›</button>
+    </form>
+  </div>
+
+  <footer class="footer">
+    <span>© {new Date().getFullYear()} {person.name}</span>
+    <span>Built with Astro</span>
+  </footer>
+</section>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const data = new FormData(form);
+    const value = (key: string) => String(data.get(key) ?? '').trim();
+    const subject = encodeURIComponent(value('subject'));
+    const body = encodeURIComponent(`${value('message')}\n\n— ${value('name')} (${value('email')})`);
+    window.location.href = `${form.action}?subject=${subject}&body=${body}`;
+  });
+</script>
+
+<style>
+  .contact {
+    padding-top: 140px;
+    padding-bottom: 40px;
+  }
+  .index {
+    margin: 0 0 12px;
+    font-family: var(--font-display);
+    font-size: 14px;
+    color: var(--brand-to);
+  }
+  .layout {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 32px;
+    align-items: start;
+    margin-top: 48px;
+  }
+  .aside {
+    grid-column: span 5;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  .lead {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 28px;
+    line-height: 1.2;
+  }
+  .text {
+    margin: 0;
+    color: var(--muted);
+    font-size: 17px;
+    line-height: 1.6;
+  }
+  .items {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 20px 24px;
+    border-radius: 20px;
+  }
+  .item--static {
+    background: var(--surface);
+    border: 1px solid var(--border);
+  }
+  .label {
+    font-size: 13px;
+    color: var(--brand-to);
+  }
+  .value {
+    font-size: 17px;
+    font-weight: 600;
+  }
+  .socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .social {
+    padding: 10px 18px;
+    font-size: 14px;
+    background-color: var(--surface-2);
+  }
+
+  .form {
+    grid-column: 7 / span 6;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 40px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 32px;
+  }
+  .form-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 26px;
+  }
+  .form-sub {
+    margin: 6px 0 0;
+    color: var(--muted);
+  }
+  .row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 14px;
+    color: var(--soft);
+  }
+  .input {
+    width: 100%;
+    padding: 14px 16px;
+    background: #0b0f11;
+    border: 1px solid #263034;
+    border-radius: 14px;
+    color: var(--text);
+    font: inherit;
+    font-size: 16px;
+    transition: border-color 0.25s, box-shadow 0.25s;
+  }
+  textarea.input {
+    resize: vertical;
+  }
+  .input:hover {
+    border-color: #3a474c;
+  }
+  .input:focus {
+    outline: none;
+    border-color: var(--brand-to);
+    box-shadow: 0 0 0 3px rgba(19, 178, 167, 0.25);
+  }
+  .submit {
+    align-self: flex-start;
+    padding: 16px 28px;
+  }
+
+  .footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 96px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+    color: var(--faint);
+  }
+
+  @media (max-width: 900px) {
+    .aside,
+    .form {
+      grid-column: 1 / -1;
+    }
+    .form {
+      padding: 24px;
+    }
+    .row {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

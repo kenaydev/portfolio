@@ -1,0 +1,39 @@
+---
+// Fonts are self-hosted through Fontsource (OFL licence): no request goes to
+// Google, so visitors' IPs are not shared with a third party (GDPR-friendly).
+import '@fontsource-variable/unbounded';
+import '@fontsource-variable/inter';
+import '../styles/global.css';
+import { person } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = `${person.name} · ${person.role}`,
+  description = `${person.name}, ${person.role.toLowerCase()} based in ${person.location}. Real-time web apps with React, Next.js and Node.js.`,
+} = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#050607" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

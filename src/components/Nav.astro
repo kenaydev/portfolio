@@ -1,0 +1,43 @@
+---
+import Logo from './Logo.astro';
+import { nav, person } from '../data/site';
+---
+
+<nav class="container nav" aria-label="Main">
+  <a href="#top" class="underline brand">
+    <Logo width={26} height={35} />
+    {person.brand}
+  </a>
+  <ul class="links">
+    {nav.map((item) => <li><a href={item.href} class="pill">{item.label}</a></li>)}
+  </ul>
+</nav>
+
+<style>
+  .nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding-top: 28px;
+    padding-bottom: 28px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 20px;
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 14px;
+  }
+</style>
