@@ -92,6 +92,6 @@ export type Certification = {
 export const certifications: Certification[] = [
   { issuer: 'Digital Education', title: 'Full Stack Development' },
   { issuer: '2025', title: 'Modern JS Frameworks · Angular, Vue' },
-  { issuer: '2024', title: 'Backend · PHP & Laravel' },
+  { issuer: '2025', title: 'Backend · PHP & Laravel' },
   { issuer: '2024', title: 'Version Control · Git & GitHub' },
 ];
