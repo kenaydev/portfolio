@@ -20,8 +20,7 @@ Every text and link lives in **`src/data/site.ts`**: name, email, LinkedIn/GitHu
 
 Pending before going live:
 
-- [x] GitHub URL in `links`.
-- [ ] LinkedIn URL in `links`.
+- [x] LinkedIn and GitHub URLs in `links`.
 - [x] CV in `public/cv.pdf` (the hero "Download CV" button points to it).
 - [x] Project source code URLs (`code`) and screenshots (`image`).
 - [x] Demo URLs (`demo`) for FreedayQuiz and FilmGeek.
