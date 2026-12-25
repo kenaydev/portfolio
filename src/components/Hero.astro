@@ -33,8 +33,8 @@ import { links, person } from '../data/site';
     <p class="reveal-item kicker" style="--d: 0.45s">{person.role} · {person.location.replace(', Spain', '')}</p>
     <p class="reveal-item name display" style="--d: 0.55s">{person.firstName}<br /><span class="grad-text">{person.lastName}</span></p>
     <div class="reveal-links">
-      <a href={links.cv} class="reveal-item btn btn--light" style="--d: 1.1s" download>Download CV ↓</a>
-      <a href={links.linkedin} class="reveal-item btn btn--dark" style="--d: 1.17s" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+      {links.cv && <a href={links.cv} class="reveal-item btn btn--light" style="--d: 1.1s" download="KenayLabrador_CV.pdf">Download CV ↓</a>}
+      {links.linkedin && <a href={links.linkedin} class="reveal-item btn btn--dark" style="--d: 1.17s" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>}
       <a href={links.github} class="reveal-item btn btn--dark" style="--d: 1.24s" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
     </div>
     <button class="reveal-item close underline" type="button" style="--d: 1.35s" data-hero-close>Close ✕</button>

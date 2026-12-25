@@ -11,10 +11,12 @@ export const person = {
   email: 'kylabrador@icloud.com',
 };
 
-export const links = {
-  // TODO: replace with the real URLs.
-  linkedin: 'https://www.linkedin.com/',
-  github: 'https://github.com/',
+// Leave a link out (or empty) and the site hides its button instead of
+// rendering a dead one. The same applies to `demo`, `code` and `pdf` below.
+export const links: { linkedin?: string; github: string; cv?: string } = {
+  // TODO: add the profile URL, e.g. 'https://www.linkedin.com/in/<profile>/'.
+  linkedin: '',
+  github: 'https://github.com/kenaydev',
   // Put the PDF in /public with this exact name.
   cv: '/cv.pdf',
 };
@@ -54,8 +56,9 @@ export const projects: Project[] = [
     description:
       'A live quiz platform for interactive Q&A sessions. Hosts run the room in real time; players join, answer and customise their profile.',
     tech: ['Next.js', 'Node.js', 'Socket.io', 'Prisma', 'MySQL', 'Tailwind'],
-    demo: '#',
-    code: '#',
+    demo: 'https://freeday-quiz.onrender.com/',
+    code: 'https://github.com/kenaydev/Freeday-quiz',
+    image: '/projects/freedayquiz.webp',
   },
   {
     id: 'wanderlust',
@@ -64,8 +67,8 @@ export const projects: Project[] = [
     description:
       'A social network for travel lovers to share their trips and the hidden gems they find along the way.',
     tech: ['React', 'Node.js', 'MySQL'],
-    demo: '#',
-    code: '#',
+    code: 'https://github.com/kenaydev/ProyectoBlogViajes',
+    image: '/projects/wanderlust.webp',
   },
   {
     id: 'filmgeek',
@@ -74,15 +77,22 @@ export const projects: Project[] = [
     description:
       'Explore movies by genre, with details for each title and recommendations of what to watch next.',
     tech: ['React', 'JavaScript'],
-    demo: '#',
-    code: '#',
+    demo: 'https://film-geek.vercel.app/',
+    code: 'https://gitlab.com/criistiiniilla.1994/film-geek',
+    image: '/projects/filmgeek.webp',
   },
 ];
 
-export const certifications = [
-  // `pdf`: path inside /public, e.g. '/certs/full-stack.pdf'.
-  { issuer: 'Digital Education', title: 'Full Stack Development', pdf: '#' },
-  { issuer: '2025', title: 'Modern JS Frameworks · Angular, Vue', pdf: '#' },
-  { issuer: '2024', title: 'Backend · PHP & Laravel', pdf: '#' },
-  { issuer: '2024', title: 'Version Control · Git & GitHub', pdf: '#' },
+export type Certification = {
+  issuer: string;
+  title: string;
+  // Path inside /public, e.g. '/certs/full-stack.pdf'. Empty shows a card with no link.
+  pdf?: string;
+};
+
+export const certifications: Certification[] = [
+  { issuer: 'Digital Education', title: 'Full Stack Development' },
+  { issuer: '2025', title: 'Modern JS Frameworks · Angular, Vue' },
+  { issuer: '2024', title: 'Backend · PHP & Laravel' },
+  { issuer: '2024', title: 'Version Control · Git & GitHub' },
 ];
