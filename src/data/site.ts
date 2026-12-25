@@ -14,8 +14,7 @@ export const person = {
 // Leave a link out (or empty) and the site hides its button instead of
 // rendering a dead one. The same applies to `demo`, `code` and `pdf` below.
 export const links: { linkedin?: string; github: string; cv?: string } = {
-  // TODO: add the profile URL, e.g. 'https://www.linkedin.com/in/<profile>/'.
-  linkedin: '',
+  linkedin: 'https://www.linkedin.com/in/kenay-labrador/',
   github: 'https://github.com/kenaydev',
   // Put the PDF in /public with this exact name.
   cv: '/cv.pdf',
@@ -93,6 +92,6 @@ export type Certification = {
 export const certifications: Certification[] = [
   { issuer: 'Digital Education', title: 'Full Stack Development' },
   { issuer: '2025', title: 'Modern JS Frameworks · Angular, Vue' },
-  { issuer: '2024', title: 'Backend · PHP & Laravel' },
+  { issuer: '2025', title: 'Backend · PHP & Laravel' },
   { issuer: '2024', title: 'Version Control · Git & GitHub' },
 ];
