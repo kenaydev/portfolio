@@ -6,7 +6,7 @@ Personal portfolio of Kenay Labrador, built with [Astro](https://astro.build). F
 
 ```bash
 npm install
-npm run dev       # http://localhost:4321
+npm run dev       # http://localhost:4321/portfolio
 npm run check     # type check
 npm run build     # static site in ./dist
 npm run preview   # serve ./dist locally
@@ -54,13 +54,10 @@ public/                   favicon, robots.txt, CV, images
 - **Fonts** (Unbounded, Inter) are self-hosted through Fontsource (OFL licence), so no request goes to Google Fonts.
 - **Animations** are CSS only (transform/opacity), no animation library.
 
-## Deploy on Coolify
+## Deploy on GitHub Pages
 
-1. New Resource → **Public/Private repository** → this repo, branch `main`.
-2. Build pack **Nixpacks**, or **Static** with:
-   - Install: `npm ci`
-   - Build: `npm run build`
-   - Publish directory: `dist`
-   - Tick **"Is it a static site?"** so it is served by a tiny web server.
-3. Domain: `https://kydev.me` (and `https://www.kydev.me` if wanted). Coolify issues the SSL certificate.
-4. At the domain registrar: an **A record** for `kydev.me` (and `www`) pointing to the server IP.
+The site is published at <https://kenaydev.github.io/portfolio/>. Every push to `main` builds and deploys it through `.github/workflows/deploy.yml`.
+
+One-time setup: in **Settings → Pages**, set **Source** to **GitHub Actions**.
+
+The address is set by `site` and `base` in `astro.config.mjs`. If the repository is renamed, update `base`. To use a custom domain, set `site` to it, remove `base` and add the domain in Settings → Pages.

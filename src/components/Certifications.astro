@@ -1,5 +1,6 @@
 ---
 import { certifications } from '../data/site';
+import { asset } from '../utils/asset';
 ---
 
 <section id="certs" class="container certs">
@@ -9,7 +10,7 @@ import { certifications } from '../data/site';
       certifications.map((cert) => (
         <li>
           {cert.pdf ? (
-            <a href={cert.pdf} class="card cert" target="_blank" rel="noopener noreferrer">
+            <a href={asset(cert.pdf)} class="card cert" target="_blank" rel="noopener noreferrer">
               <span class="issuer">{cert.issuer}</span>
               <span class="name">{cert.title}</span>
               <span class="view">View PDF ↗</span>
