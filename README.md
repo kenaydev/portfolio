@@ -39,7 +39,7 @@ src/
   components/
     Logo.astro            SVG logo (whole or one chevron)
     Nav.astro             quick links
-    Hero.astro            headline + logo that opens to reveal CV/LinkedIn/GitHub
+    Hero.astro            headline + logo that opens on scroll to reveal CV/LinkedIn/GitHub
     Marquees.astro        two tilted bands scrolling in opposite directions
     Projects.astro        expandable project cards (one open at a time)
     Certifications.astro

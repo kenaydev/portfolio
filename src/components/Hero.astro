@@ -4,81 +4,139 @@ import { links, person } from '../data/site';
 import { asset } from '../utils/asset';
 ---
 
-<section id="top" class="hero container" data-hero>
-  <div class="head">
-    <p class="hello">Hello world — I'm {person.name}, {person.role.toLowerCase()}.</p>
-    <h1 class="display title">
-      <span class="line"><span class="rise">Code that</span></span>
-      <span class="line"><span class="rise grad-text" style="animation-delay: 0.1s">moves</span></span>
-      <span class="line"><span class="rise" style="animation-delay: 0.2s">people.</span></span>
-    </h1>
-    <div class="ctas">
-      <a href="#work" class="btn btn--brand">See my work</a>
-      <a href="#contact" class="pill cta-pill">Get in touch</a>
+<section id="top" class="hero" data-hero>
+  <div class="stage container" data-hero-stage>
+    <div class="head" data-hero-head>
+      <p class="hello">Hello world — I'm {person.name}, {person.role.toLowerCase()}.</p>
+      <h1 class="display title">
+        <span class="line"><span class="rise">Code that</span></span>
+        <span class="line"><span class="rise grad-text" style="animation-delay: 0.1s">moves</span></span>
+        <span class="line"><span class="rise" style="animation-delay: 0.2s">people.</span></span>
+      </h1>
+      <div class="ctas">
+        <a href="#work" class="btn btn--brand">See my work</a>
+        <a href="#contact" class="pill cta-pill">Get in touch</a>
+      </div>
     </div>
-  </div>
 
-  <p class="hint">Psst… the logo opens.<br />Click it <span class="nudge">↓</span></p>
+    <p class="hint" aria-hidden="true">Keep scrolling <span class="nudge">↓</span></p>
 
-  <!-- Invisible hit area over the closed logo. The halves below are decorative. -->
-  <button class="trigger" type="button" aria-expanded="false" aria-controls="hero-reveal" aria-label="Open links" data-hero-trigger
-  ></button>
-  <div class="half half--left" aria-hidden="true">
-    <div class="hover"><div class="breathe breathe--left"><Logo part="left" width={145} height={273} /></div></div>
-  </div>
-  <div class="half half--right" aria-hidden="true">
-    <div class="hover"><div class="breathe breathe--right"><Logo part="right" width={142} height={268} /></div></div>
-  </div>
-
-  <div class="reveal" id="hero-reveal" inert data-hero-reveal>
-    <p class="reveal-item kicker" style="--d: 0.45s">{person.role} · {person.location.replace(', Spain', '')}</p>
-    <p class="reveal-item name display" style="--d: 0.55s">{person.firstName}<br /><span class="grad-text">{person.lastName}</span></p>
-    <div class="reveal-links">
-      {links.cv && <a href={asset(links.cv)} class="reveal-item btn btn--light" style="--d: 1.1s" download="KenayLabrador_CV.pdf">Download CV ↓</a>}
-      {links.linkedin && <a href={links.linkedin} class="reveal-item btn btn--dark" style="--d: 1.17s" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>}
-      <a href={links.github} class="reveal-item btn btn--dark" style="--d: 1.24s" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    <!-- Scrolling opens the logo. Clicking it is only a shortcut to that point,
+         and keeps the links reachable from the keyboard. The halves are decorative. -->
+    <button class="trigger" type="button" aria-label="Show CV and profile links" data-hero-trigger></button>
+    <div class="half half--left" aria-hidden="true">
+      <div class="breathe breathe--left"><Logo part="left" width={247} height={464} /></div>
     </div>
-    <button class="reveal-item close underline" type="button" style="--d: 1.35s" data-hero-close>Close ✕</button>
+    <div class="half half--right" aria-hidden="true">
+      <div class="breathe breathe--right"><Logo part="right" width={241} height={456} /></div>
+    </div>
+
+    <div class="reveal" inert data-hero-reveal>
+      <p class="reveal-item kicker" style="--from: 0.55">{person.role} · {person.location.replace(', Spain', '')}</p>
+      <p class="reveal-item name display" style="--from: 0.6">{person.firstName}<br /><span class="grad-text">{person.lastName}</span></p>
+      <div class="reveal-links">
+        {links.cv && <div class="reveal-item" style="--from: 0.66"><a href={asset(links.cv)} class="btn btn--light" download="KenayLabrador_CV.pdf">Download CV ↓</a></div>}
+        {links.linkedin && <div class="reveal-item" style="--from: 0.7"><a href={links.linkedin} class="btn btn--dark" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div>}
+        <div class="reveal-item" style="--from: 0.74"><a href={links.github} class="btn btn--dark" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+      </div>
+    </div>
   </div>
 </section>
 
 <script>
-  // Opens/closes the logo reveal. Closes on "Close", on any click outside the
-  // revealed links, and with Escape. `inert` keeps hidden links out of the tab order.
+  // The hero is taller than the screen and its stage stays pinned while you scroll
+  // through it. This turns that scroll into two CSS variables, and the styles do the rest:
+  //   --p  0 → 1  the logo opens and the links appear
+  //   --q  0 → 1  the whole way through; keeps both halves drifting (parallax)
+  import { reducedMotion, scrollToY } from '../scripts/smooth-scroll';
+
+  const OPEN_AT = 0.7; // Share of the scroll used to open; the rest holds it open.
+  const FOLLOW_MS = 70; // How softly the logo trails the scroll. Lower is tighter.
+
   const hero = document.querySelector<HTMLElement>('[data-hero]');
-  const trigger = hero?.querySelector<HTMLButtonElement>('[data-hero-trigger]');
+  const stage = hero?.querySelector<HTMLElement>('[data-hero-stage]');
+  const head = hero?.querySelector<HTMLElement>('[data-hero-head]');
   const reveal = hero?.querySelector<HTMLElement>('[data-hero-reveal]');
+  const trigger = hero?.querySelector<HTMLButtonElement>('[data-hero-trigger]');
 
-  const setOpen = (open: boolean) => {
-    if (!hero || !trigger || !reveal) return;
-    hero.classList.toggle('is-open', open);
-    trigger.setAttribute('aria-expanded', String(open));
-    reveal.inert = !open;
-    if (!open) trigger.focus({ preventScroll: true });
-  };
-  const isOpen = () => hero?.classList.contains('is-open') ?? false;
+  if (hero && stage && head && reveal && trigger) {
+    let end = 1; // Scroll position where the stage stops being pinned.
+    let current = 0;
+    let frame = 0;
+    let last = 0;
 
-  trigger?.addEventListener('click', (event) => {
-    event.stopPropagation();
-    setOpen(true);
-  });
-  hero?.querySelector('[data-hero-close]')?.addEventListener('click', () => setOpen(false));
+    const target = () => Math.min(1, Math.max(0, window.scrollY / end));
 
-  document.addEventListener('click', (event) => {
-    if (!isOpen()) return;
-    const target = event.target as HTMLElement;
-    if (target.closest('.reveal-links, .kicker, .name')) return;
-    setOpen(false);
-  });
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && isOpen()) setOpen(false);
-  });
+    const render = () => {
+      const raw = Math.min(1, current / OPEN_AT);
+      // Reduced motion: no scrubbing, the logo is simply closed or open.
+      const p = reducedMotion.matches ? Number(raw > 0.4) : raw * raw * (3 - 2 * raw);
+      hero.style.setProperty('--p', p.toFixed(4));
+      hero.style.setProperty('--q', reducedMotion.matches ? '0' : current.toFixed(4));
+      head.inert = p > 0.4;
+      trigger.hidden = p > 0.4;
+      reveal.inert = p < 0.8;
+    };
+
+    const tick = (now: number) => {
+      const goal = target();
+      const step = reducedMotion.matches ? 1 : 1 - Math.exp(-(now - last) / FOLLOW_MS);
+      last = now;
+      current += (goal - current) * step;
+      if (Math.abs(goal - current) < 0.0005) current = goal;
+      render();
+      frame = current === goal ? 0 : requestAnimationFrame(tick);
+    };
+
+    const follow = () => {
+      if (frame) return;
+      last = performance.now();
+      frame = requestAnimationFrame(tick);
+    };
+
+    const measure = () => {
+      const top = hero.getBoundingClientRect().top + window.scrollY;
+      const pinnedAt = parseFloat(getComputedStyle(stage).top) || 0;
+      end = Math.max(1, top + hero.offsetHeight - stage.offsetHeight - pinnedAt);
+      current = target();
+      render();
+    };
+
+    measure();
+    window.addEventListener('resize', measure);
+    window.addEventListener('scroll', follow, { passive: true });
+    reducedMotion.addEventListener('change', measure);
+    trigger.addEventListener('click', () => scrollToY(end * (OPEN_AT + 0.1)));
+  }
 </script>
 
 <style>
   .hero {
-    position: relative;
-    height: 680px;
+    --p: 0;
+    --q: 0;
+    /* Extra height = how much scroll the opening takes. */
+    height: calc(max(100svh, var(--stage-min)) + 120svh);
+    --stage-min: 600px;
+    /* The open halves poke out of the screen: cut them so nothing scrolls sideways.
+       It must be `clip`, because `hidden` would stop the stage from staying pinned. */
+    overflow-x: clip;
+  }
+  /* Pinned to the screen. On very short screens it is taller than the screen,
+     so it pins by its bottom edge instead of its top. */
+  .stage {
+    container-type: size;
+    position: sticky;
+    top: min(0px, calc(100svh - var(--stage-min)));
+    height: max(100svh, var(--stage-min));
+
+    /* Centre of the closed logo, its size, and where each half ends up. */
+    --logo-x: calc(100cqw - 174px);
+    --logo-y: 46cqh;
+    --size: 1;
+    --open-size: 1.7;
+    --open-left: 102px;
+    --open-right: calc(100cqw - 102px);
+    --drift: 7cqh;
   }
 
   /* Headline */
@@ -87,7 +145,8 @@ import { asset } from '../utils/asset';
     left: 40px;
     top: 32px;
     width: 62%;
-    transition: opacity 0.5s ease, transform 0.8s cubic-bezier(0.7, 0, 0.2, 1), filter 0.6s;
+    opacity: clamp(0, calc(1 - var(--p) * 2.4), 1);
+    transform: translate3d(0, calc(var(--p) * -160px), 0);
   }
   .hello {
     margin: 0 0 24px;
@@ -119,18 +178,24 @@ import { asset } from '../utils/asset';
     padding: 15px 26px;
   }
 
+  .hint,
+  .trigger,
+  .half {
+    position: absolute;
+    left: 0;
+    top: 0;
+  }
+
   /* Hint above the logo */
   .hint {
-    position: absolute;
-    right: 30px;
-    top: 120px;
-    width: 290px;
-    margin: 0;
+    width: 200px;
+    margin: 0 -100px;
     text-align: center;
     font-size: 15px;
-    line-height: 1.5;
+    line-height: 20px;
     color: var(--muted);
-    transition: opacity 0.5s ease, transform 0.8s cubic-bezier(0.7, 0, 0.2, 1), color 0.3s;
+    opacity: clamp(0, calc(1 - var(--p) * 6), 1);
+    transform: translate3d(var(--logo-x), calc(var(--logo-y) - 179px * var(--size) - 44px), 0);
   }
   .nudge {
     display: inline-block;
@@ -138,46 +203,52 @@ import { asset } from '../utils/asset';
     animation: nudge 1.6s ease-in-out infinite;
   }
 
-  /* Closed logo: the two halves sit together and "breathe" */
   .trigger {
-    position: absolute;
-    right: 30px;
-    top: 210px;
+    z-index: 3;
     width: 290px;
     height: 380px;
-    z-index: 3;
+    margin: -190px -145px;
     padding: 0;
     background: none;
     border: 0;
     border-radius: 24px;
     cursor: pointer;
+    transform: translate3d(var(--logo-x), var(--logo-y), 0) scale(var(--size));
   }
+
+  /* Each half travels from the closed logo to its side of the screen. They are drawn
+     at their largest size (1.7x) and scaled down, so they stay sharp while growing. */
   .half {
-    position: absolute;
+    --from-x: calc(var(--logo-x) + var(--dx) * var(--size));
+    --from-y: calc(var(--logo-y) + var(--dy) * var(--size));
     z-index: 2;
     pointer-events: none;
-    transition: right 1s var(--ease-in-out), top 1s var(--ease-in-out), transform 1s var(--ease-in-out);
+    will-change: transform;
+    transform: translate3d(
+        calc(var(--from-x) + (var(--to-x) - var(--from-x)) * var(--p)),
+        calc(var(--from-y) + (50cqh - var(--from-y)) * var(--p) + var(--drift) * var(--dir) * var(--turn)),
+        0
+      )
+      scale(calc((var(--size) + (var(--open-size) - var(--size)) * var(--p)) / 1.7));
+    /* Parallax: the halves drift in opposite directions and cross mid-scroll. */
+    --turn: calc(var(--q) * 2 - var(--p));
   }
   .half--left {
-    right: 163px;
-    top: 220px;
+    --dx: -61.5px;
+    --dy: -42.5px;
+    --dir: -1;
+    --to-x: var(--open-left);
+    margin: -232px -123.5px;
   }
   .half--right {
-    right: 40px;
-    top: 310px;
+    --dx: 63px;
+    --dy: 45px;
+    --dir: 1;
+    --to-x: var(--open-right);
+    margin: -228px -120.5px;
   }
   .half svg {
     display: block;
-  }
-  .hover {
-    transition: transform 0.45s var(--ease-out);
-  }
-  /* Both halves scale around the logo's centre, so it grows as one piece. */
-  .half--left .hover {
-    transform-origin: 134px 190px;
-  }
-  .half--right .hover {
-    transform-origin: 8px 100px;
   }
   .breathe--left {
     animation: breathe-left 3.2s ease-in-out infinite;
@@ -185,20 +256,12 @@ import { asset } from '../utils/asset';
   .breathe--right {
     animation: breathe-right 3.2s ease-in-out infinite;
   }
-  .trigger:hover ~ .half .hover {
-    transform: scale(1.1);
-  }
-  .trigger:hover ~ .half .breathe {
-    animation-play-state: paused;
-  }
-  .trigger:hover ~ .hint {
-    color: var(--text);
-  }
 
-  /* Revealed content */
+  /* Revealed content: each item fades in from its own point of the scroll (--from). */
   .reveal {
     position: absolute;
-    inset: 0;
+    inset: auto 0 0;
+    height: 100svh;
     z-index: 4;
     display: flex;
     flex-direction: column;
@@ -207,13 +270,11 @@ import { asset } from '../utils/asset';
     gap: 28px;
     padding: 0 240px;
     text-align: center;
-    pointer-events: none;
   }
   .reveal-item {
-    opacity: 0;
-    transform: translateY(28px) scale(0.96);
-    transition: opacity 0.45s ease, transform 0.6s var(--ease-out);
-    transition-delay: 0s;
+    --in: clamp(0, calc((var(--p) - var(--from)) * 4), 1);
+    opacity: var(--in);
+    transform: translate3d(0, calc((1 - var(--in)) * 40px), 0);
   }
   .kicker {
     margin: 0;
@@ -235,47 +296,6 @@ import { asset } from '../utils/asset';
     justify-content: center;
     gap: 12px;
   }
-  .close {
-    padding: 8px 2px;
-    background: none;
-    border: 0;
-    color: var(--muted);
-    font-size: 14px;
-    cursor: pointer;
-  }
-
-  /* Open state */
-  .is-open .head {
-    opacity: 0;
-    transform: translateX(-80px);
-    filter: blur(8px);
-    pointer-events: none;
-  }
-  .is-open .hint {
-    opacity: 0;
-    transform: translateY(-12px);
-    pointer-events: none;
-  }
-  .is-open .trigger {
-    visibility: hidden;
-  }
-  .is-open .half--left {
-    right: calc(100% - 175px);
-    top: 194px;
-    transform: scale(1.7);
-  }
-  .is-open .half--right {
-    right: 30px;
-    top: 196px;
-    transform: scale(1.7);
-  }
-  /* Delays only apply when opening: the links wait for the halves to finish. */
-  .is-open .reveal-item {
-    opacity: 1;
-    transform: none;
-    pointer-events: auto;
-    transition-delay: var(--d, 0s);
-  }
 
   @keyframes rise {
     from {
@@ -289,61 +309,77 @@ import { asset } from '../utils/asset';
   }
   @keyframes breathe-left {
     50% {
-      transform: translateX(-7px);
+      transform: translateX(-10px);
     }
   }
   @keyframes breathe-right {
     50% {
-      transform: translateX(7px);
+      transform: translateX(10px);
+    }
+  }
+
+  @media (max-width: 1200px) {
+    .stage {
+      --open-size: 1.2;
+      --open-left: 70px;
+      --open-right: calc(100cqw - 70px);
     }
   }
 
   /* Phones and small tablets: headline on top, logo centred below. */
   @media (max-width: 900px) {
     .hero {
-      height: 860px;
+      --stage-min: 660px;
+    }
+    .stage {
+      --size: 0.72;
+      --logo-x: 50cqw;
+      --logo-y: calc(100cqh - 24px - 179px * var(--size));
+      /* Halves peek in from the edges so they never cover the name. */
+      --open-size: 0.8;
+      --open-left: -12px;
+      --open-right: calc(100cqw + 12px);
+      --drift: 14cqh;
     }
     .head {
       left: 20px;
       right: 20px;
       width: auto;
     }
-    .hint {
-      right: calc(50% - 145px);
-      top: 410px;
-    }
-    .trigger {
-      right: calc(50% - 145px);
-      top: 460px;
-    }
-    .half--left {
-      right: calc(50% - 134px + 123px);
-      top: 470px;
-    }
-    .half--right {
-      right: calc(50% - 134px);
-      top: 560px;
-    }
     .reveal {
       padding: 0 48px;
       gap: 22px;
     }
     .name {
-      font-size: 40px;
+      font-size: clamp(32px, 10vw, 40px);
     }
     .kicker {
       font-size: 12px;
     }
-    /* Halves peek in from the edges so they never cover the name. */
-    .is-open .half--left {
-      right: calc(100% - 75px);
-      top: 290px;
-      transform: scale(0.8);
+  }
+  @media (max-width: 900px) and (min-height: 780px) {
+    .stage {
+      --size: 0.95;
     }
-    .is-open .half--right {
-      right: -88px;
-      top: 292px;
-      transform: scale(0.8);
+  }
+  @media (max-width: 359px) {
+    .hero {
+      --stage-min: 720px;
+    }
+    .stage {
+      --open-left: -28px;
+      --open-right: calc(100cqw + 28px);
+    }
+    .hint {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rise,
+    .nudge,
+    .breathe {
+      animation: none;
     }
   }
 </style>
