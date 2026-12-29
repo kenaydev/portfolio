@@ -50,7 +50,7 @@ import { asset } from '../utils/asset';
   //   --q  0 → 1  the whole way through; keeps both halves drifting (parallax)
   import { reducedMotion, scrollToY } from '../scripts/smooth-scroll';
 
-  const OPEN_AT = 0.7; // Share of the scroll used to open; the rest holds it open.
+  const OPEN_AT = 0.5; // Share of the scroll used to open; the rest holds it open.
   const FOLLOW_MS = 70; // How softly the logo trails the scroll. Lower is tighter.
 
   const hero = document.querySelector<HTMLElement>('[data-hero]');
@@ -106,7 +106,7 @@ import { asset } from '../utils/asset';
     window.addEventListener('resize', measure);
     window.addEventListener('scroll', follow, { passive: true });
     reducedMotion.addEventListener('change', measure);
-    trigger.addEventListener('click', () => scrollToY(end * (OPEN_AT + 0.1)));
+    trigger.addEventListener('click', () => scrollToY(end * (OPEN_AT + 0.15)));
   }
 </script>
 
@@ -115,7 +115,7 @@ import { asset } from '../utils/asset';
     --p: 0;
     --q: 0;
     /* Extra height = how much scroll the opening takes. */
-    height: calc(max(100svh, var(--stage-min)) + 120svh);
+    height: calc(max(100svh, var(--stage-min)) + 90svh);
     --stage-min: 600px;
     /* The open halves poke out of the screen: cut them so nothing scrolls sideways.
        It must be `clip`, because `hidden` would stop the stage from staying pinned. */
@@ -125,6 +125,7 @@ import { asset } from '../utils/asset';
      so it pins by its bottom edge instead of its top. */
   .stage {
     container-type: size;
+    padding: 0; /* cqw leaves padding out, which would push the logo off centre. */
     position: sticky;
     top: min(0px, calc(100svh - var(--stage-min)));
     height: max(100svh, var(--stage-min));
@@ -362,13 +363,15 @@ import { asset } from '../utils/asset';
       --size: 0.95;
     }
   }
+  @media (max-width: 480px) {
+    .stage {
+      --open-left: -18px;
+      --open-right: calc(100cqw + 18px);
+    }
+  }
   @media (max-width: 359px) {
     .hero {
       --stage-min: 720px;
-    }
-    .stage {
-      --open-left: -28px;
-      --open-right: calc(100cqw + 28px);
     }
     .hint {
       display: none;
