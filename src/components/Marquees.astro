@@ -7,20 +7,27 @@ const stackLine = stack.map((item) => `${item} ›`).join(' ');
 const taglineLine = taglines.map((item) => `${item} ‹`).join(' ');
 ---
 
-<div id="stack" class="band band--brand">
-  <div class="track track--left display">
-    <span>{stackLine}</span>
-    <span aria-hidden="true">{stackLine}</span>
+<div class="bands">
+  <div id="stack" class="band band--brand">
+    <div class="track track--left display">
+      <span>{stackLine}</span>
+      <span aria-hidden="true">{stackLine}</span>
+    </div>
   </div>
-</div>
-<div class="band band--dark" aria-hidden="true">
-  <div class="track track--right display">
-    <span>{taglineLine}</span>
-    <span>{taglineLine}</span>
+  <div class="band band--dark" aria-hidden="true">
+    <div class="track track--right display">
+      <span>{taglineLine}</span>
+      <span>{taglineLine}</span>
+    </div>
   </div>
 </div>
 
 <style>
+  /* The tilted bands are wider than the screen: cut them here so the page never
+     scrolls sideways. `clip` (not `hidden`) leaves their top and bottom visible. */
+  .bands {
+    overflow-x: clip;
+  }
   .band {
     overflow: hidden;
     margin: 0 -20px;
