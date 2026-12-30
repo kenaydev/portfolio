@@ -60,6 +60,17 @@ export const projects: Project[] = [
     image: '/projects/freedayquiz.webp',
   },
   {
+    id: 'projettia',
+    name: 'Projettia',
+    summary: 'Next.js · Socket.io · PostgreSQL',
+    description:
+      'A project management app for agile teams: drag-and-drop Kanban boards, sprint planning, member roles and a live chat in every project.',
+    tech: ['Next.js', 'React', 'Socket.io', 'Prisma', 'PostgreSQL', 'Clerk', 'Tailwind'],
+    demo: 'https://projettia.onrender.com/',
+    code: 'https://github.com/kenaydev/projettia',
+    image: '/projects/projettia.webp',
+  },
+  {
     id: 'wanderlust',
     name: 'Wanderlust',
     summary: 'React · Node.js · MySQL',
