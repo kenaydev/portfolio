@@ -23,7 +23,7 @@ Pending before going live:
 - [x] LinkedIn and GitHub URLs in `links`.
 - [x] CV in `public/cv.pdf` (the hero "Download CV" button points to it).
 - [x] Project source code URLs (`code`) and screenshots (`image`).
-- [x] Demo URLs (`demo`) for FreedayQuiz and FilmGeek.
+- [x] Live URLs (`demo`) for FreedayQuiz, Projettia and FilmGeek. `demoLabel` changes the button text.
 - [ ] Demo URL for Wanderlust, if it gets deployed.
 - [x] Certification PDFs (`pdf`) in `public/certs/`, exported as images so no ID number stays in the text layer.
 
