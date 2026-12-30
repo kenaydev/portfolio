@@ -41,6 +41,8 @@ export type Project = {
   description: string;
   tech: string[];
   demo?: string;
+  // Text of the `demo` button. Defaults to 'Live demo'.
+  demoLabel?: string;
   code?: string;
   // Path inside /public, e.g. '/projects/freedayquiz.webp'. Empty shows a placeholder.
   image?: string;
@@ -67,6 +69,7 @@ export const projects: Project[] = [
       'A project management app for agile teams: drag-and-drop Kanban boards, sprint planning, member roles and a live chat in every project.',
     tech: ['Next.js', 'React', 'Socket.io', 'Prisma', 'PostgreSQL', 'Clerk', 'Tailwind'],
     demo: 'https://projettia.onrender.com/',
+    demoLabel: 'Visit app',
     code: 'https://github.com/kenaydev/projettia',
     image: '/projects/projettia.webp',
   },
